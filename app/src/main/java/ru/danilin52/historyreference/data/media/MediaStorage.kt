@@ -18,7 +18,7 @@ object MediaStorage {
         return runCatching {
             context.contentResolver.openInputStream(source)?.use { input ->
                 target.outputStream().use { output -> input.copyTo(output) }
-            } ?: error("Не удалось открыть выбранное изображение")
+            } ?: error("Unable to open selected image")
             target.absolutePath
         }.getOrElse {
             target.delete()

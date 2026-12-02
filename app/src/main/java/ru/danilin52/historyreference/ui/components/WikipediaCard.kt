@@ -26,10 +26,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.remote.WikiClient
 import ru.danilin52.historyreference.data.remote.WikiSummary
 import java.io.IOException
@@ -45,6 +48,7 @@ fun WikipediaCard(
     title: String,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     var retryKey by remember(title) { mutableIntStateOf(0) }
     var state by remember(title) { mutableStateOf<WikiState>(WikiState.Loading) }
 
@@ -53,7 +57,7 @@ fun WikipediaCard(
         state = try {
             val summary = WikiClient.api.summary(title)
             if (summary.extract.isNullOrBlank()) {
-                WikiState.Error("В статье Википедии нет краткого описания.")
+                WikiState.Error(context.getString(R.string.wiki_error_no_extract))
             } else {
                 WikiState.Content(summary)
             }
@@ -62,15 +66,15 @@ fun WikipediaCard(
         } catch (error: HttpException) {
             WikiState.Error(
                 if (error.code() == 404) {
-                    "Статья с таким названием не найдена в Википедии."
+                    context.getString(R.string.wiki_error_not_found)
                 } else {
-                    "Википедия ответила ошибкой ${error.code()}. Попробуйте ещё раз."
+                    context.getString(R.string.wiki_error_http, error.code())
                 }
             )
         } catch (error: IOException) {
-            WikiState.Error("Нет подключения к интернету. Проверьте сеть и повторите попытку.")
+            WikiState.Error(context.getString(R.string.wiki_error_network))
         } catch (error: Exception) {
-            WikiState.Error("Не удалось загрузить данные из Википедии.")
+            WikiState.Error(context.getString(R.string.wiki_error_generic))
         }
     }
 
@@ -89,7 +93,7 @@ fun WikipediaCard(
                     tint = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "Из Википедии",
+                    text = stringResource(R.string.wiki_title),
                     style = MaterialTheme.typography.titleSmall
                 )
             }
@@ -105,7 +109,7 @@ fun WikipediaCard(
                             strokeWidth = 2.dp
                         )
                         Text(
-                            text = "Загружаем историческую справку…",
+                            text = stringResource(R.string.wiki_loading),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -144,7 +148,7 @@ fun WikipediaCard(
                     )
                     OutlinedButton(onClick = { retryKey++ }) {
                         Icon(Icons.Filled.Refresh, contentDescription = null)
-                        Text(" Повторить")
+                        Text(stringResource(R.string.action_retry))
                     }
                 }
             }

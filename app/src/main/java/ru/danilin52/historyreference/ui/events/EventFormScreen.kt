@@ -31,11 +31,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.EventCategory
 import ru.danilin52.historyreference.data.HistoricalEvent
 import ru.danilin52.historyreference.data.HistoryRepository
@@ -107,10 +109,20 @@ fun EventFormScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (eventId == null) "Новое событие" else "Изменить событие") },
+                title = {
+                    Text(
+                        stringResource(
+                            if (eventId == null) R.string.event_new_title
+                            else R.string.event_edit_title
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = ::cancelEditing) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
@@ -144,7 +156,7 @@ fun EventFormScreen(
                             }
                         }
                     ) {
-                        Text("Сохранить")
+                        Text(stringResource(R.string.action_save))
                     }
                 }
             )
@@ -162,11 +174,11 @@ fun EventFormScreen(
                     value = date,
                     onValueChange = { date = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Дата") },
-                    placeholder = { Text("ГГГГ-ММ-ДД") },
+                    label = { Text(stringResource(R.string.event_form_date_label)) },
+                    placeholder = { Text(stringResource(R.string.event_form_date_placeholder)) },
                     supportingText = {
                         if (date.isNotEmpty() && !validDate) {
-                            Text("Формат даты: ГГГГ-ММ-ДД")
+                            Text(stringResource(R.string.event_form_date_error))
                         }
                     },
                     isError = date.isNotEmpty() && !validDate,
@@ -178,7 +190,7 @@ fun EventFormScreen(
                     value = title,
                     onValueChange = { title = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Название") },
+                    label = { Text(stringResource(R.string.event_form_title_label)) },
                     singleLine = true
                 )
             }
@@ -187,14 +199,19 @@ fun EventFormScreen(
                     value = description,
                     onValueChange = { description = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Описание") },
+                    label = { Text(stringResource(R.string.event_form_description_label)) },
                     minLines = 4
                 )
             }
             item {
                 Box {
                     OutlinedButton(onClick = { categoryMenuExpanded = true }) {
-                        Text("Категория: ${categoryLabel(category)}")
+                        Text(
+                            stringResource(
+                                R.string.event_form_category,
+                                categoryLabel(category)
+                            )
+                        )
                     }
                     DropdownMenu(
                         expanded = categoryMenuExpanded,
@@ -217,7 +234,7 @@ fun EventFormScreen(
                     value = place,
                     onValueChange = { place = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Место") },
+                    label = { Text(stringResource(R.string.event_form_place_label)) },
                     singleLine = true
                 )
             }
@@ -226,7 +243,7 @@ fun EventFormScreen(
                     value = importanceText,
                     onValueChange = { importanceText = it.filter(Char::isDigit).take(2) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Важность (1–10)") },
+                    label = { Text(stringResource(R.string.event_form_importance_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     isError = importanceText.isNotEmpty() && importance !in 1..10,
                     singleLine = true
@@ -245,7 +262,7 @@ fun EventFormScreen(
                     value = imageUrl,
                     onValueChange = { imageUrl = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("URL изображения (необязательно)") },
+                    label = { Text(stringResource(R.string.event_form_image_url_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     singleLine = true
                 )

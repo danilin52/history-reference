@@ -34,9 +34,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.EventPerson
 import ru.danilin52.historyreference.data.EventPersonRole
 import ru.danilin52.historyreference.data.HistoryRepository
@@ -65,10 +67,18 @@ fun EventPeopleScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(event?.let { "Связи: ${it.title}" } ?: "Связи события") },
+                title = {
+                    Text(
+                        event?.let { stringResource(R.string.event_people_title, it.title) }
+                            ?: stringResource(R.string.event_people_fallback_title)
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 }
             )
@@ -82,7 +92,10 @@ fun EventPeopleScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Text("Добавление и изменение связи", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.event_people_add_section),
+                    style = MaterialTheme.typography.titleMedium
+                )
             }
             item {
                 Box {
@@ -90,7 +103,10 @@ fun EventPeopleScreen(
                         onClick = { personMenuExpanded = true },
                         enabled = persons.isNotEmpty()
                     ) {
-                        Text(selectedPerson?.name ?: "Выберите личность")
+                        Text(
+                            selectedPerson?.name
+                                ?: stringResource(R.string.event_people_select_person)
+                        )
                     }
                     DropdownMenu(
                         expanded = personMenuExpanded,
@@ -111,7 +127,9 @@ fun EventPeopleScreen(
             item {
                 Box {
                     OutlinedButton(onClick = { roleMenuExpanded = true }) {
-                        Text("Роль: ${roleLabel(selectedRole)}")
+                        Text(
+                            stringResource(R.string.event_people_role, roleLabel(selectedRole))
+                        )
                     }
                     DropdownMenu(
                         expanded = roleMenuExpanded,
@@ -146,16 +164,19 @@ fun EventPeopleScreen(
                         }
                     }
                 ) {
-                    Text("Сохранить связь")
+                    Text(stringResource(R.string.event_people_save_link))
                 }
             }
 
             item {
-                Text("Связанные личности", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.event_people_related),
+                    style = MaterialTheme.typography.titleMedium
+                )
             }
 
             if (links.isEmpty()) {
-                item { Text("Связей пока нет") }
+                item { Text(stringResource(R.string.event_people_empty)) }
             }
 
             items(links, key = { "${it.eventId}-${it.personId}" }) { item ->
@@ -177,7 +198,10 @@ fun EventPeopleScreen(
                                 selectedRole = item.role
                             }
                         ) {
-                            Icon(Icons.Filled.Edit, contentDescription = "Изменить связь")
+                            Icon(
+                                Icons.Filled.Edit,
+                                contentDescription = stringResource(R.string.cd_edit_link)
+                            )
                         }
                         IconButton(
                             onClick = {
@@ -188,7 +212,10 @@ fun EventPeopleScreen(
                                 }
                             }
                         ) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Удалить связь")
+                            Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.cd_delete_link)
+                            )
                         }
                     }
                 }

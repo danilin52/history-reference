@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -30,8 +32,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.media.MediaStorage
 import java.io.File
 
@@ -62,7 +66,7 @@ fun PhotoPickerField(
         if (uri != null) {
             val imported = MediaStorage.importImage(context, uri)
             if (imported == null) {
-                error = "Не удалось сохранить выбранное фото."
+                error = context.getString(R.string.photo_error_import)
             } else {
                 applyPhoto(imported)
             }
@@ -79,7 +83,7 @@ fun PhotoPickerField(
         } else {
             file?.delete()
             if (!success) {
-                error = "Съёмка отменена или камера недоступна."
+                error = context.getString(R.string.photo_error_camera_cancelled)
             }
         }
     }
@@ -92,7 +96,7 @@ fun PhotoPickerField(
         }.onFailure {
             file.delete()
             pendingCameraFile = null
-            error = "На устройстве нет приложения камеры."
+            error = context.getString(R.string.photo_error_no_camera)
         }
     }
 
@@ -102,12 +106,15 @@ fun PhotoPickerField(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text("Фотография", style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(R.string.photo_section_title),
+            style = MaterialTheme.typography.titleSmall
+        )
 
         if (previewModel != null) {
             AsyncImage(
                 model = previewModel,
-                contentDescription = "Фотография",
+                contentDescription = stringResource(R.string.cd_photo),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp)
@@ -124,7 +131,7 @@ fun PhotoPickerField(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    "Фото не выбрано",
+                    stringResource(R.string.photo_not_selected),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -140,26 +147,29 @@ fun PhotoPickerField(
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
-                Text(" Выбрать")
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.photo_pick))
             }
             OutlinedButton(
                 onClick = ::launchCamera,
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(Icons.Filled.PhotoCamera, contentDescription = null)
-                Text(" Снять")
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.photo_take))
             }
         }
 
         if (photoPath != null) {
             TextButton(onClick = { applyPhoto(null) }) {
                 Icon(Icons.Filled.Delete, contentDescription = null)
-                Text(" Удалить фото")
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.photo_delete))
             }
         }
 
         Text(
-            text = "Используется системный выбор одного фото: доступ ко всей галерее не запрашивается.",
+            text = stringResource(R.string.photo_hint),
             style = MaterialTheme.typography.bodySmall
         )
 

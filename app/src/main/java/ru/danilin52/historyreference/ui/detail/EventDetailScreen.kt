@@ -35,10 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.data.media.MediaStorage
 import ru.danilin52.historyreference.ui.components.WikipediaCard
@@ -65,21 +67,32 @@ fun EventDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(event?.title ?: "Событие") },
+                title = {
+                    Text(event?.title ?: stringResource(R.string.event_detail_fallback_title))
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
                     IconButton(onClick = onEdit, enabled = event != null) {
-                        Icon(Icons.Filled.Edit, contentDescription = "Изменить событие")
+                        Icon(
+                            Icons.Filled.Edit,
+                            contentDescription = stringResource(R.string.cd_edit_event)
+                        )
                     }
                     IconButton(
                         onClick = { showDeleteDialog = true },
                         enabled = event != null
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = "Удалить событие")
+                        Icon(
+                            Icons.Filled.Delete,
+                            contentDescription = stringResource(R.string.cd_delete_event)
+                        )
                     }
                 }
             )
@@ -111,8 +124,14 @@ fun EventDetailScreen(
             Spacer(Modifier.height(12.dp))
             Text(current.description, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(12.dp))
-            Text("Место: ${current.place}", style = MaterialTheme.typography.bodySmall)
-            Text("Важность: ${current.importance}/10", style = MaterialTheme.typography.bodySmall)
+            Text(
+                stringResource(R.string.event_detail_place, current.place),
+                style = MaterialTheme.typography.bodySmall
+            )
+            Text(
+                stringResource(R.string.event_detail_importance, current.importance),
+                style = MaterialTheme.typography.bodySmall
+            )
 
             Spacer(Modifier.height(16.dp))
             WikipediaCard(title = current.title)
@@ -120,17 +139,24 @@ fun EventDetailScreen(
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = onManagePeople) {
                 Icon(Icons.Filled.Link, contentDescription = null)
-                Text(" Управление связями")
+                Text(stringResource(R.string.event_detail_manage_people))
             }
 
             if (links.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                Text("Связанные личности", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.event_detail_related_persons),
+                    style = MaterialTheme.typography.titleSmall
+                )
                 Spacer(Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     links.forEach { item ->
                         Text(
-                            "${item.personName} — ${roleLabel(item.role)}",
+                            stringResource(
+                                R.string.event_person_link,
+                                item.personName,
+                                roleLabel(item.role)
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.clickable { onPersonClick(item.personId) }
                         )
@@ -143,8 +169,8 @@ fun EventDetailScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Удалить событие?") },
-            text = { Text("Событие и все его связи будут удалены без возможности отмены.") },
+            title = { Text(stringResource(R.string.event_delete_title)) },
+            text = { Text(stringResource(R.string.event_delete_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -156,12 +182,12 @@ fun EventDetailScreen(
                         }
                     }
                 ) {
-                    Text("Удалить")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("Отмена")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )

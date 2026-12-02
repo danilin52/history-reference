@@ -1,15 +1,17 @@
 package ru.danilin52.historyreference.ui.nav
 
+import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
+import ru.danilin52.historyreference.R
 
 data class TopLevelDestination(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val icon: ImageVector
 )
 
@@ -37,8 +39,8 @@ object AppRoutes {
 }
 
 val topLevelDestinations = listOf(
-    TopLevelDestination(AppRoutes.EVENTS, "События", Icons.Filled.History),
-    TopLevelDestination(AppRoutes.PERSONS, "Личности", Icons.Filled.Person),
-    TopLevelDestination(AppRoutes.ON_THIS_DAY, "В этот день", Icons.Filled.Notifications),
-    TopLevelDestination(AppRoutes.SETTINGS, "Настройки", Icons.Filled.Settings)
+    TopLevelDestination(AppRoutes.EVENTS, R.string.nav_events, Icons.Filled.History),
+    TopLevelDestination(AppRoutes.PERSONS, R.string.nav_persons, Icons.Filled.Person),
+    TopLevelDestination(AppRoutes.ON_THIS_DAY, R.string.nav_on_this_day, Icons.Filled.Notifications),
+    TopLevelDestination(AppRoutes.SETTINGS, R.string.nav_settings, Icons.Filled.Settings)
 )

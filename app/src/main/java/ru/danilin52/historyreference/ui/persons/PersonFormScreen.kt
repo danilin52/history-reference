@@ -27,11 +27,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.data.Person
 import ru.danilin52.historyreference.data.media.MediaStorage
@@ -97,10 +99,20 @@ fun PersonFormScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (personId == null) "Новая личность" else "Изменить личность") },
+                title = {
+                    Text(
+                        stringResource(
+                            if (personId == null) R.string.person_new_title
+                            else R.string.person_edit_title
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = ::cancelEditing) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
@@ -133,7 +145,7 @@ fun PersonFormScreen(
                             }
                         }
                     ) {
-                        Text("Сохранить")
+                        Text(stringResource(R.string.action_save))
                     }
                 }
             )
@@ -151,7 +163,7 @@ fun PersonFormScreen(
                     value = name,
                     onValueChange = { name = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Имя") },
+                    label = { Text(stringResource(R.string.person_form_name_label)) },
                     singleLine = true
                 )
             }
@@ -160,7 +172,7 @@ fun PersonFormScreen(
                     value = occupation,
                     onValueChange = { occupation = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Род деятельности") },
+                    label = { Text(stringResource(R.string.person_form_occupation_label)) },
                     singleLine = true
                 )
             }
@@ -169,7 +181,7 @@ fun PersonFormScreen(
                     value = birthYearText,
                     onValueChange = { birthYearText = it.filter(Char::isDigit).take(4) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Год рождения (необязательно)") },
+                    label = { Text(stringResource(R.string.person_form_birth_year_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true
                 )
@@ -179,10 +191,10 @@ fun PersonFormScreen(
                     value = deathYearText,
                     onValueChange = { deathYearText = it.filter(Char::isDigit).take(4) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Год смерти (необязательно)") },
+                    label = { Text(stringResource(R.string.person_form_death_year_label)) },
                     supportingText = {
                         if (birthYear != null && deathYear != null && deathYear < birthYear) {
-                            Text("Год смерти не может быть раньше года рождения")
+                            Text(stringResource(R.string.person_form_death_before_birth))
                         }
                     },
                     isError = birthYear != null && deathYear != null && deathYear < birthYear,
@@ -195,7 +207,7 @@ fun PersonFormScreen(
                     value = biography,
                     onValueChange = { biography = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Биография") },
+                    label = { Text(stringResource(R.string.person_form_biography_label)) },
                     minLines = 4
                 )
             }
@@ -212,7 +224,7 @@ fun PersonFormScreen(
                     value = portraitUrl,
                     onValueChange = { portraitUrl = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("URL портрета (необязательно)") },
+                    label = { Text(stringResource(R.string.person_form_portrait_url_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     singleLine = true
                 )

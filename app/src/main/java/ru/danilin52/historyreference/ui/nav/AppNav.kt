@@ -13,7 +13,7 @@ fun AppNav() {
     val repository = app.repository
 
     LaunchedEffect(Unit) {
-        repository.ensureSeeded()
+        repository.ensureSeeded(context)
     }
 
     MainScreen(

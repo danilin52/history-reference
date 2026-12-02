@@ -1,6 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Исторический справочник</string>
+    <string name="app_name">Хронограф</string>
+    <string name="default_user_name">Историк</string>
+    <string name="unknown_year">?</string>
+
+    <!-- Общие действия -->
+    <string name="action_back">Назад</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_retry">Повторить</string>
+
+    <!-- Навигация -->
+    <string name="nav_events">События</string>
+    <string name="nav_persons">Личности</string>
+    <string name="nav_on_this_day">В этот день</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Описания для accessibility -->
+    <string name="cd_add_event">Добавить событие</string>
+    <string name="cd_add_person">Добавить личность</string>
+    <string name="cd_edit_event">Изменить событие</string>
+    <string name="cd_delete_event">Удалить событие</string>
+    <string name="cd_edit_person">Изменить личность</string>
+    <string name="cd_delete_person">Удалить личность</string>
+    <string name="cd_edit_link">Изменить связь</string>
+    <string name="cd_delete_link">Удалить связь</string>
+    <string name="cd_photo">Фотография</string>
+    <string name="cd_play_audio">Воспроизвести</string>
+    <string name="cd_pause_audio">Пауза</string>
+    <string name="cd_replay_audio">Прослушать снова</string>
+
+    <!-- События -->
+    <string name="events_title">События</string>
+    <string name="event_new_title">Новое событие</string>
+    <string name="event_edit_title">Изменить событие</string>
+    <string name="event_detail_fallback_title">Событие</string>
+    <string name="event_form_date_label">Дата</string>
+    <string name="event_form_date_placeholder">ГГГГ-ММ-ДД</string>
+    <string name="event_form_date_error">Формат даты: ГГГГ-ММ-ДД</string>
+    <string name="event_form_title_label">Название</string>
+    <string name="event_form_description_label">Описание</string>
+    <string name="event_form_category">Категория: %1$s</string>
+    <string name="event_form_place_label">Место</string>
+    <string name="event_form_importance_label">Важность (1–10)</string>
+    <string name="event_form_image_url_label">URL изображения (необязательно)</string>
+    <string name="event_detail_place">Место: %1$s</string>
+    <string name="event_detail_importance">Важность: %1$d/10</string>
+    <string name="event_detail_manage_people">Управление связями</string>
+    <string name="event_detail_related_persons">Связанные личности</string>
+    <string name="event_card_importance">Важность: %1$d/10 · %2$s</string>
+    <string name="event_person_link">%1$s — %2$s</string>
+    <string name="event_delete_title">Удалить событие?</string>
+    <string name="event_delete_message">Событие и все его связи будут удалены без возможности отмены.</string>
+    <string name="event_people_title">Связи: %1$s</string>
+    <string name="event_people_fallback_title">Связи события</string>
+    <string name="event_people_add_section">Добавление и изменение связи</string>
+    <string name="event_people_select_person">Выберите личность</string>
+    <string name="event_people_role">Роль: %1$s</string>
+    <string name="event_people_save_link">Сохранить связь</string>
+    <string name="event_people_related">Связанные личности</string>
+    <string name="event_people_empty">Связей пока нет</string>
+
+    <!-- Личности -->
+    <string name="persons_title">Личности</string>
+    <string name="person_new_title">Новая личность</string>
+    <string name="person_edit_title">Изменить личность</string>
+    <string name="person_detail_fallback_title">Личность</string>
+    <string name="person_search_label">Имя или род деятельности</string>
+    <string name="person_form_name_label">Имя</string>
+    <string name="person_form_occupation_label">Род деятельности</string>
+    <string name="person_form_birth_year_label">Год рождения (необязательно)</string>
+    <string name="person_form_death_year_label">Год смерти (необязательно)</string>
+    <string name="person_form_death_before_birth">Год смерти не может быть раньше года рождения</string>
+    <string name="person_form_biography_label">Биография</string>
+    <string name="person_form_portrait_url_label">URL портрета (необязательно)</string>
+    <string name="person_years">%1$s — %2$s</string>
+    <string name="person_event_link">%1$s · %2$s</string>
+    <string name="person_detail_related_events">Связанные события</string>
+    <string name="person_delete_title">Удалить личность?</string>
+    <string name="person_delete_message">Личность и все её связи с событиями будут удалены.</string>
+
+    <!-- В этот день -->
+    <string name="on_this_day_title">В этот день</string>
+    <string name="on_this_day_today">Сегодня: %1$s</string>
+    <string name="on_this_day_empty">Пока нет событий на эту дату — загляни позже.</string>
     <string name="on_this_day_channel">В этот день</string>
     <string name="on_this_day_channel_description">Ежедневное напоминание об историческом событии</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_user_name_label">Имя пользователя</string>
+    <string name="settings_dark_theme">Тёмная тема</string>
+    <string name="settings_notifications">Уведомления «В этот день»</string>
+    <string name="settings_show_notification">Показать уведомление сейчас</string>
+    <string name="settings_notifications_hint">Ежедневное напоминание приходит около 10:00. Кнопка выше запускает тестовое уведомление через WorkManager.</string>
+    <string name="settings_preferences_hint">Настройки сохраняются в SharedPreferences и остаются после перезапуска приложения.</string>
+
+    <!-- Википедия -->
+    <string name="wiki_title">Из Википедии</string>
+    <string name="wiki_loading">Загружаем историческую справку…</string>
+    <string name="wiki_error_no_extract">В статье Википедии нет краткого описания.</string>
+    <string name="wiki_error_not_found">Статья с таким названием не найдена в Википедии.</string>
+    <string name="wiki_error_http">Википедия ответила ошибкой %1$d. Попробуйте ещё раз.</string>
+    <string name="wiki_error_network">Нет подключения к интернету. Проверьте сеть и повторите попытку.</string>
+    <string name="wiki_error_generic">Не удалось загрузить данные из Википедии.</string>
+
+    <!-- Фотографии -->
+    <string name="photo_section_title">Фотография</string>
+    <string name="photo_not_selected">Фото не выбрано</string>
+    <string name="photo_pick">Выбрать</string>
+    <string name="photo_take">Снять</string>
+    <string name="photo_delete">Удалить фото</string>
+    <string name="photo_hint">Используется системный выбор одного фото: доступ ко всей галерее не запрашивается.</string>
+    <string name="photo_error_import">Не удалось сохранить выбранное фото.</string>
+    <string name="photo_error_camera_cancelled">Съёмка отменена или камера недоступна.</string>
+    <string name="photo_error_no_camera">На устройстве нет приложения камеры.</string>
+
+    <!-- Аудиогид -->
+    <string name="audio_title">Аудиогид</string>
+    <string name="audio_description">Короткое введение в исторический справочник.</string>
+    <string name="audio_error_open">Не удалось открыть аудиофайл.</string>
+    <string name="audio_error_play">Не удалось воспроизвести аудио.</string>
+
+    <!-- Категории -->
+    <string name="category_war">Война</string>
+    <string name="category_culture">Культура</string>
+    <string name="category_science">Наука</string>
+    <string name="category_politics">Политика</string>
+    <string name="category_exploration">География</string>
+    <string name="category_other">Другое</string>
+
+    <!-- Роли -->
+    <string name="role_participant">Участник</string>
+    <string name="role_witness">Свидетель</string>
+    <string name="role_initiator">Инициатор</string>
+
+    <!-- Уведомления -->
+    <string name="notification_test_title">Проверка уведомлений</string>
+    <string name="notification_test_text">Канал «В этот день» работает.</string>
+    <string name="notification_on_this_day_title">В этот день: %1$s</string>
+    <string name="notification_test_event_text">Канал работает. %1$s: %2$s</string>
+
+    <!-- Демонстрационные данные -->
+    <string name="sample_event_neva_title">Невская битва</string>
+    <string name="sample_event_neva_description">Александр Невский разбил шведский отряд на реке Неве, за что получил своё прозвище.</string>
+    <string name="sample_event_neva_place">Река Нева</string>
+    <string name="sample_event_kulikovo_title">Куликовская битва</string>
+    <string name="sample_event_kulikovo_description">Дмитрий Донской одержал победу над войском Мамая, ставшую символом объединения русских земель.</string>
+    <string name="sample_event_kulikovo_place">Куликово поле</string>
+    <string name="sample_event_mendeleev_title">Открытие периодического закона</string>
+    <string name="sample_event_mendeleev_description">Дмитрий Менделеев представил периодическую систему химических элементов.</string>
+    <string name="sample_event_mendeleev_place">Санкт-Петербург</string>
+    <string name="sample_event_gagarin_title">Первый полёт человека в космос</string>
+    <string name="sample_event_gagarin_description">Юрий Гагарин совершил первый в истории полёт в космос на корабле «Восток-1».</string>
+    <string name="sample_event_gagarin_place">Космодром Байконур</string>
+    <string name="sample_event_borodino_title">Бородинское сражение</string>
+    <string name="sample_event_borodino_description">Крупнейшее сражение Отечественной войны 1812 года между русской и французской армиями.</string>
+    <string name="sample_event_borodino_place">Бородино</string>
+    <string name="sample_person_nevsky_name">Александр Невский</string>
+    <string name="sample_person_nevsky_biography">Князь новгородский и владимирский, полководец и дипломат. Победитель Невской битвы и Ледового побоища.</string>
+    <string name="sample_person_nevsky_occupation">Полководец, князь</string>
+    <string name="sample_person_donskoy_name">Дмитрий Донской</string>
+    <string name="sample_person_donskoy_biography">Великий князь московский и владимирский, руководитель победы на Куликовом поле.</string>
+    <string name="sample_person_donskoy_occupation">Князь</string>
+    <string name="sample_person_mendeleev_name">Дмитрий Менделеев</string>
+    <string name="sample_person_mendeleev_biography">Русский учёный-энциклопедист, химик, автор периодического закона химических элементов.</string>
+    <string name="sample_person_mendeleev_occupation">Учёный-химик</string>
+    <string name="sample_person_gagarin_name">Юрий Гагарин</string>
+    <string name="sample_person_gagarin_biography">Первый космонавт Земли, Герой Советского Союза.</string>
+    <string name="sample_person_gagarin_occupation">Космонавт</string>
+    <string name="sample_person_kutuzov_name">Михаил Кутузов</string>
+    <string name="sample_person_kutuzov_biography">Русский полководец, генерал-фельдмаршал, главнокомандующий в Отечественной войне 1812 года.</string>
+    <string name="sample_person_kutuzov_occupation">Полководец</string>
 </resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Мягкое золотое свечение вокруг эмблемы -->
+    <path
+        android:fillColor="#1FD4AF37"
+        android:pathData="M54,16a38,38 0 1,0 0.01,0z" />
+
+    <!-- Внешнее кольцо -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.2"
+        android:pathData="M54,24a30,30 0 1,0 0.01,0z" />
+
+    <!-- Метки на кольце -->
+    <path
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M54,27 L54,31 M54,77 L54,81 M27,54 L31,54 M77,54 L81,54" />
+
+    <!-- Песочные часы -->
+    <path
+        android:fillColor="#33D4AF37"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round"
+        android:pathData="M44,35 L64,35 L54,48 L64,61 L44,61 L54,48 Z" />
+
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M43,33h22v3h-22z M43,60h22v3h-22z" />
+
+    <path
+        android:fillColor="#F0D48A"
+        android:pathData="M47.5,36 L60.5,36 L54,45 Z M54,51 L47.5,60 L60.5,60 Z" />
+
+    <path
+        android:strokeColor="#F0D48A"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,46 L54,52" />
+
+    <!-- Раскрытая книга -->
+    <path
+        android:fillColor="#F5E6C8"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="M35,64 L52,68 L52,78 L35,74 Z M73,64 L56,68 L56,78 L73,74 Z" />
+
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M52,68 L54,69 L56,68 L56,78 L54,77 L52,78 Z" />
+
+    <path
+        android:strokeColor="#B08D57"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:pathData="M39,69 L49,72 M39,72 L49,75 M59,72 L69,69 M59,75 L69,72" />
+</vector>

@@ -33,11 +33,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import kotlinx.coroutines.launch
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.data.media.MediaStorage
 
@@ -60,21 +62,32 @@ fun PersonDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(person?.name ?: "Личность") },
+                title = {
+                    Text(person?.name ?: stringResource(R.string.person_detail_fallback_title))
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
                     IconButton(onClick = onEdit, enabled = person != null) {
-                        Icon(Icons.Filled.Edit, contentDescription = "Изменить личность")
+                        Icon(
+                            Icons.Filled.Edit,
+                            contentDescription = stringResource(R.string.cd_edit_person)
+                        )
                     }
                     IconButton(
                         onClick = { showDeleteDialog = true },
                         enabled = person != null
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = "Удалить личность")
+                        Icon(
+                            Icons.Filled.Delete,
+                            contentDescription = stringResource(R.string.cd_delete_person)
+                        )
                     }
                 }
             )
@@ -103,7 +116,11 @@ fun PersonDetailScreen(
             Text(current.occupation, style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.height(6.dp))
             Text(
-                "${current.birthYear ?: "?"} — ${current.deathYear ?: "?"}",
+                stringResource(
+                    R.string.person_years,
+                    current.birthYear?.toString() ?: stringResource(R.string.unknown_year),
+                    current.deathYear?.toString() ?: stringResource(R.string.unknown_year)
+                ),
                 style = MaterialTheme.typography.labelMedium
             )
             Spacer(Modifier.height(12.dp))
@@ -111,12 +128,19 @@ fun PersonDetailScreen(
 
             if (events.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                Text("Связанные события", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.person_detail_related_events),
+                    style = MaterialTheme.typography.titleSmall
+                )
                 Spacer(Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     events.forEach { event ->
                         Text(
-                            "${event.date} · ${event.title}",
+                            stringResource(
+                                R.string.person_event_link,
+                                event.date,
+                                event.title
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.clickable { onEventClick(event.id) }
                         )
@@ -129,8 +153,8 @@ fun PersonDetailScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Удалить личность?") },
-            text = { Text("Личность и все её связи с событиями будут удалены.") },
+            title = { Text(stringResource(R.string.person_delete_title)) },
+            text = { Text(stringResource(R.string.person_delete_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -142,12 +166,12 @@ fun PersonDetailScreen(
                         }
                     }
                 ) {
-                    Text("Удалить")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("Отмена")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )

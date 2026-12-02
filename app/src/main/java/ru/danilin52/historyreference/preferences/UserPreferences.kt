@@ -3,6 +3,7 @@ package ru.danilin52.historyreference.preferences
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import ru.danilin52.historyreference.R
 
 class UserPreferences(context: Context) {
 
@@ -11,7 +12,12 @@ class UserPreferences(context: Context) {
         Context.MODE_PRIVATE
     )
 
-    private val _userName = MutableStateFlow(preferences.getString(KEY_USER_NAME, "Историк").orEmpty())
+    private val _userName = MutableStateFlow(
+        preferences.getString(
+            KEY_USER_NAME,
+            context.getString(R.string.default_user_name)
+        ).orEmpty()
+    )
     val userName = _userName.asStateFlow()
 
     private val _darkTheme = MutableStateFlow(preferences.getBoolean(KEY_DARK_THEME, false))

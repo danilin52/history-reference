@@ -20,7 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.EventCategory
 import ru.danilin52.historyreference.data.EventPersonRole
 import ru.danilin52.historyreference.data.HistoricalEvent
@@ -68,24 +70,34 @@ fun RotatingEventCard(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Важность: ${event.importance}/10 · ${event.place}",
+                stringResource(
+                    R.string.event_card_importance,
+                    event.importance,
+                    event.place
+                ),
                 style = MaterialTheme.typography.labelSmall
             )
         }
     }
 }
 
-fun categoryLabel(category: EventCategory): String = when (category) {
-    EventCategory.WAR -> "Война"
-    EventCategory.CULTURE -> "Культура"
-    EventCategory.SCIENCE -> "Наука"
-    EventCategory.POLITICS -> "Политика"
-    EventCategory.EXPLORATION -> "География"
-    EventCategory.OTHER -> "Другое"
-}
+@Composable
+fun categoryLabel(category: EventCategory): String = stringResource(
+    when (category) {
+        EventCategory.WAR -> R.string.category_war
+        EventCategory.CULTURE -> R.string.category_culture
+        EventCategory.SCIENCE -> R.string.category_science
+        EventCategory.POLITICS -> R.string.category_politics
+        EventCategory.EXPLORATION -> R.string.category_exploration
+        EventCategory.OTHER -> R.string.category_other
+    }
+)
 
-fun roleLabel(role: EventPersonRole): String = when (role) {
-    EventPersonRole.PARTICIPANT -> "Участник"
-    EventPersonRole.WITNESS -> "Свидетель"
-    EventPersonRole.INITIATOR -> "Инициатор"
-}
+@Composable
+fun roleLabel(role: EventPersonRole): String = stringResource(
+    when (role) {
+        EventPersonRole.PARTICIPANT -> R.string.role_participant
+        EventPersonRole.WITNESS -> R.string.role_witness
+        EventPersonRole.INITIATOR -> R.string.role_initiator
+    }
+)

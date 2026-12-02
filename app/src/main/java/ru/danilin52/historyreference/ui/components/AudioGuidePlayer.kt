@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -64,7 +65,7 @@ fun AudioGuidePlayer(modifier: Modifier = Modifier) {
         }.getOrNull()
 
         if (created == null) {
-            error = "Не удалось открыть аудиофайл."
+            error = context.getString(R.string.audio_error_open)
         } else {
             player = created
             durationMs = runCatching { created.duration }.getOrDefault(0)
@@ -119,7 +120,7 @@ fun AudioGuidePlayer(modifier: Modifier = Modifier) {
                 isPlaying = true
             }
         }.onFailure {
-            error = "Не удалось воспроизвести аудио."
+            error = context.getString(R.string.audio_error_play)
         }
     }
 
@@ -137,11 +138,14 @@ fun AudioGuidePlayer(modifier: Modifier = Modifier) {
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
-                Text("Аудиогид", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.audio_title),
+                    style = MaterialTheme.typography.titleSmall
+                )
             }
 
             Text(
-                text = "Короткое введение в исторический справочник.",
+                text = stringResource(R.string.audio_description),
                 style = MaterialTheme.typography.bodySmall
             )
 
@@ -159,11 +163,13 @@ fun AudioGuidePlayer(modifier: Modifier = Modifier) {
                             isCompleted -> Icons.Filled.Replay
                             else -> Icons.Filled.PlayArrow
                         },
-                        contentDescription = when {
-                            isPlaying -> "Пауза"
-                            isCompleted -> "Прослушать снова"
-                            else -> "Воспроизвести"
-                        }
+                        contentDescription = stringResource(
+                            when {
+                                isPlaying -> R.string.cd_pause_audio
+                                isCompleted -> R.string.cd_replay_audio
+                                else -> R.string.cd_play_audio
+                            }
+                        )
                     )
                 }
 

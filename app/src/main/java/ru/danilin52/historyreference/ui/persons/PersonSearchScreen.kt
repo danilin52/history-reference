@@ -28,8 +28,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoryRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,11 +47,14 @@ fun PersonSearchScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Личности") })
+            TopAppBar(title = { Text(stringResource(R.string.persons_title)) })
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddPerson) {
-                Icon(Icons.Filled.Add, contentDescription = "Добавить личность")
+                Icon(
+                    Icons.Filled.Add,
+                    contentDescription = stringResource(R.string.cd_add_person)
+                )
             }
         }
     ) { padding ->
@@ -63,7 +68,7 @@ fun PersonSearchScreen(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Имя или род деятельности") },
+                label = { Text(stringResource(R.string.person_search_label)) },
                 singleLine = true
             )
 
@@ -83,7 +88,13 @@ fun PersonSearchScreen(
                             Text(person.name, style = MaterialTheme.typography.titleMedium)
                             Text(person.occupation, style = MaterialTheme.typography.bodySmall)
                             Text(
-                                "${person.birthYear ?: "?"} — ${person.deathYear ?: "?"}",
+                                stringResource(
+                                    R.string.person_years,
+                                    person.birthYear?.toString()
+                                        ?: stringResource(R.string.unknown_year),
+                                    person.deathYear?.toString()
+                                        ?: stringResource(R.string.unknown_year)
+                                ),
                                 style = MaterialTheme.typography.labelSmall
                             )
                         }

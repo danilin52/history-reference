@@ -18,8 +18,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.ui.components.AudioGuidePlayer
 import ru.danilin52.historyreference.ui.components.RotatingEventCard
@@ -35,11 +37,14 @@ fun EventListScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("События") })
+            TopAppBar(title = { Text(stringResource(R.string.events_title)) })
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddEvent) {
-                Icon(Icons.Filled.Add, contentDescription = "Добавить событие")
+                Icon(
+                    Icons.Filled.Add,
+                    contentDescription = stringResource(R.string.cd_add_event)
+                )
             }
         }
     ) { padding ->

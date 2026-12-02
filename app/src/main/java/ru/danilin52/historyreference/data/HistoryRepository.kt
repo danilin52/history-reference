@@ -1,5 +1,6 @@
 package ru.danilin52.historyreference.data
 
+import android.content.Context
 import kotlinx.coroutines.flow.Flow
 import ru.danilin52.historyreference.preferences.UserPreferences
 
@@ -36,7 +37,7 @@ class HistoryRepository(
 
     suspend fun randomEvent(): HistoricalEvent? = dao.randomEvent()
 
-    suspend fun ensureSeeded() {
+    suspend fun ensureSeeded(context: Context) {
         if (preferences.databaseSeeded) return
 
         if (dao.countEvents() > 0) {
@@ -44,16 +45,9 @@ class HistoryRepository(
             return
         }
 
-        val events = SampleData.events
-        val byTitle = events.associateBy { it.title }
-        val byName = SampleData.persons.associateBy { it.name }
-
-        val links = SampleData.links.mapNotNull { (eventTitle, personName, role) ->
-            val event = byTitle[eventTitle] ?: return@mapNotNull null
-            val person = byName[personName] ?: return@mapNotNull null
-            EventPerson(eventId = event.id, personId = person.id, role = role)
-        }
-        dao.seed(events, SampleData.persons, links)
+        val events = SampleData.events(context)
+        val persons = SampleData.persons(context)
+        dao.seed(events, persons, SampleData.links())
         preferences.databaseSeeded = true
     }
 }

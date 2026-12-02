@@ -55,8 +55,8 @@ class OnThisDayWorker(
             if (isTestNotification) {
                 showNotification(
                     context = applicationContext,
-                    title = "Проверка уведомлений",
-                    text = "Канал «В этот день» работает."
+                    title = applicationContext.getString(R.string.notification_test_title),
+                    text = applicationContext.getString(R.string.notification_test_text)
                 )
             }
             return Result.success()
@@ -65,12 +65,19 @@ class OnThisDayWorker(
         showNotification(
             context = applicationContext,
             title = if (isTestNotification) {
-                "Проверка уведомлений"
+                applicationContext.getString(R.string.notification_test_title)
             } else {
-                "В этот день: ${event.title}"
+                applicationContext.getString(
+                    R.string.notification_on_this_day_title,
+                    event.title
+                )
             },
             text = if (isTestNotification) {
-                "Канал работает. ${event.title}: ${event.description}"
+                applicationContext.getString(
+                    R.string.notification_test_event_text,
+                    event.title,
+                    event.description
+                )
             } else {
                 event.description
             }

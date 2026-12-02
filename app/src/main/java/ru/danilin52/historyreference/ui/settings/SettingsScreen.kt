@@ -8,9 +8,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,9 +29,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.core.content.ContextCompat
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.notifications.OnThisDayScheduler
 import ru.danilin52.historyreference.preferences.UserPreferences
 
@@ -50,7 +54,7 @@ fun SettingsScreen(preferences: UserPreferences) {
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Настройки") }) }
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) }
     ) { padding ->
         Column(
             modifier = Modifier
@@ -63,18 +67,18 @@ fun SettingsScreen(preferences: UserPreferences) {
                 value = userName,
                 onValueChange = preferences::setUserName,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Имя пользователя") },
+                label = { Text(stringResource(R.string.settings_user_name_label)) },
                 singleLine = true
             )
 
             SettingSwitch(
-                title = "Тёмная тема",
+                title = stringResource(R.string.settings_dark_theme),
                 checked = darkTheme,
                 onCheckedChange = preferences::setDarkTheme
             )
 
             SettingSwitch(
-                title = "Уведомления «В этот день»",
+                title = stringResource(R.string.settings_notifications),
                 checked = notificationsEnabled,
                 onCheckedChange = { enabled ->
                     if (!enabled) {
@@ -103,17 +107,17 @@ fun SettingsScreen(preferences: UserPreferences) {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.Filled.NotificationsActive, contentDescription = null)
-                Text(" Показать уведомление сейчас")
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.settings_show_notification))
             }
 
             Text(
-                text = "Ежедневное напоминание приходит около 10:00. Кнопка выше запускает " +
-                    "тестовое уведомление через WorkManager.",
+                text = stringResource(R.string.settings_notifications_hint),
                 style = MaterialTheme.typography.bodySmall
             )
 
             Text(
-                text = "Настройки сохраняются в SharedPreferences и остаются после перезапуска приложения.",
+                text = stringResource(R.string.settings_preferences_hint),
                 style = MaterialTheme.typography.bodySmall
             )
         }

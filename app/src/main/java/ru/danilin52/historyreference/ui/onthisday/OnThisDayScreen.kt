@@ -22,7 +22,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ru.danilin52.historyreference.R
 import ru.danilin52.historyreference.data.HistoricalEvent
 import ru.danilin52.historyreference.data.HistoryRepository
 import java.time.LocalDate
@@ -45,7 +47,7 @@ fun OnThisDayScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("В этот день") })
+            TopAppBar(title = { Text(stringResource(R.string.on_this_day_title)) })
         }
     ) { padding ->
         LazyColumn(
@@ -57,7 +59,7 @@ fun OnThisDayScreen(
         ) {
             item {
                 Text(
-                    "Сегодня: $dayMonth",
+                    stringResource(R.string.on_this_day_today, dayMonth),
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -65,7 +67,7 @@ fun OnThisDayScreen(
             if (events.isEmpty()) {
                 item {
                     Text(
-                        "Пока нет событий на эту дату — загляни позже.",
+                        stringResource(R.string.on_this_day_empty),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
