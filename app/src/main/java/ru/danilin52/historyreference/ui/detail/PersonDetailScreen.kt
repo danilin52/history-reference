@@ -39,6 +39,7 @@ import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import kotlinx.coroutines.launch
 import ru.danilin52.historyreference.data.HistoryRepository
+import ru.danilin52.historyreference.data.media.MediaStorage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,9 +88,9 @@ fun PersonDetailScreen(
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            current.portraitUrl?.let { url ->
+            MediaStorage.model(current.photoPath ?: current.portraitUrl)?.let { model ->
                 AsyncImage(
-                    model = url,
+                    model = model,
                     contentDescription = current.name,
                     modifier = Modifier
                         .size(160.dp)

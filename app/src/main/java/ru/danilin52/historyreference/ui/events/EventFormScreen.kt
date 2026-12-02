@@ -1,5 +1,6 @@
 package ru.danilin52.historyreference.ui.events
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,6 +39,8 @@ import kotlinx.coroutines.launch
 import ru.danilin52.historyreference.data.EventCategory
 import ru.danilin52.historyreference.data.HistoricalEvent
 import ru.danilin52.historyreference.data.HistoryRepository
+import ru.danilin52.historyreference.data.media.MediaStorage
+import ru.danilin52.historyreference.ui.components.PhotoPickerField
 import ru.danilin52.historyreference.ui.components.categoryLabel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,6 +56,7 @@ fun EventFormScreen(
     }
     val existingEvent by eventFlow.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     var initialized by remember(eventId) { mutableStateOf(eventId == null) }
     var date by remember(eventId) { mutableStateOf("") }
@@ -61,6 +66,8 @@ fun EventFormScreen(
     var place by remember(eventId) { mutableStateOf("") }
     var importanceText by remember(eventId) { mutableStateOf("5") }
     var imageUrl by remember(eventId) { mutableStateOf("") }
+    var photoPath by remember(eventId) { mutableStateOf<String?>(null) }
+    var originalPhotoPath by remember(eventId) { mutableStateOf<String?>(null) }
     var categoryMenuExpanded by remember { mutableStateOf(false) }
 
     LaunchedEffect(existingEvent) {
@@ -73,6 +80,8 @@ fun EventFormScreen(
             place = event.place
             importanceText = event.importance.toString()
             imageUrl = event.imageUrl.orEmpty()
+            photoPath = event.photoPath
+            originalPhotoPath = event.photoPath
             initialized = true
         }
     }
@@ -86,12 +95,21 @@ fun EventFormScreen(
         place.isNotBlank() &&
         importance in 1..10
 
+    fun cancelEditing() {
+        if (photoPath != null && photoPath != originalPhotoPath) {
+            MediaStorage.delete(context, photoPath)
+        }
+        onBack()
+    }
+
+    BackHandler(onBack = ::cancelEditing)
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(if (eventId == null) "Новое событие" else "Изменить событие") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = ::cancelEditing) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
                     }
                 },
@@ -99,6 +117,8 @@ fun EventFormScreen(
                     TextButton(
                         enabled = formIsValid,
                         onClick = {
+                            val newPhotoPath = photoPath
+                            val oldPhotoPath = originalPhotoPath
                             val value = HistoricalEvent(
                                 id = existingEvent?.id ?: 0,
                                 date = date.trim(),
@@ -107,7 +127,8 @@ fun EventFormScreen(
                                 category = category,
                                 place = place.trim(),
                                 importance = requireNotNull(importance),
-                                imageUrl = imageUrl.trim().ifBlank { null }
+                                imageUrl = imageUrl.trim().ifBlank { null },
+                                photoPath = newPhotoPath
                             )
                             scope.launch {
                                 val savedId = if (eventId == null) {
@@ -115,6 +136,9 @@ fun EventFormScreen(
                                 } else {
                                     repository.updateEvent(value)
                                     value.id
+                                }
+                                if (oldPhotoPath != null && oldPhotoPath != newPhotoPath) {
+                                    MediaStorage.delete(context, oldPhotoPath)
                                 }
                                 onSaved(savedId)
                             }
@@ -206,6 +230,14 @@ fun EventFormScreen(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     isError = importanceText.isNotEmpty() && importance !in 1..10,
                     singleLine = true
+                )
+            }
+            item {
+                PhotoPickerField(
+                    photoPath = photoPath,
+                    fallbackUrl = imageUrl.trim().ifBlank { null },
+                    originalPhotoPath = originalPhotoPath,
+                    onPhotoChanged = { photoPath = it }
                 )
             }
             item {

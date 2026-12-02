@@ -1,5 +1,6 @@
 package ru.danilin52.historyreference.ui.persons
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,6 +34,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.data.Person
+import ru.danilin52.historyreference.data.media.MediaStorage
+import ru.danilin52.historyreference.ui.components.PhotoPickerField
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,6 +50,7 @@ fun PersonFormScreen(
     }
     val existingPerson by personFlow.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     var initialized by remember(personId) { mutableStateOf(personId == null) }
     var name by remember(personId) { mutableStateOf("") }
@@ -53,6 +58,8 @@ fun PersonFormScreen(
     var deathYearText by remember(personId) { mutableStateOf("") }
     var biography by remember(personId) { mutableStateOf("") }
     var portraitUrl by remember(personId) { mutableStateOf("") }
+    var photoPath by remember(personId) { mutableStateOf<String?>(null) }
+    var originalPhotoPath by remember(personId) { mutableStateOf<String?>(null) }
     var occupation by remember(personId) { mutableStateOf("") }
 
     LaunchedEffect(existingPerson) {
@@ -63,6 +70,8 @@ fun PersonFormScreen(
             deathYearText = person.deathYear?.toString().orEmpty()
             biography = person.biography
             portraitUrl = person.portraitUrl.orEmpty()
+            photoPath = person.photoPath
+            originalPhotoPath = person.photoPath
             occupation = person.occupation
             initialized = true
         }
@@ -76,12 +85,21 @@ fun PersonFormScreen(
     val formIsValid = initialized && name.isNotBlank() &&
         biography.isNotBlank() && occupation.isNotBlank() && yearsAreValid
 
+    fun cancelEditing() {
+        if (photoPath != null && photoPath != originalPhotoPath) {
+            MediaStorage.delete(context, photoPath)
+        }
+        onBack()
+    }
+
+    BackHandler(onBack = ::cancelEditing)
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(if (personId == null) "Новая личность" else "Изменить личность") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = ::cancelEditing) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
                     }
                 },
@@ -89,6 +107,8 @@ fun PersonFormScreen(
                     TextButton(
                         enabled = formIsValid,
                         onClick = {
+                            val newPhotoPath = photoPath
+                            val oldPhotoPath = originalPhotoPath
                             val value = Person(
                                 id = existingPerson?.id ?: 0,
                                 name = name.trim(),
@@ -96,7 +116,8 @@ fun PersonFormScreen(
                                 deathYear = deathYear,
                                 biography = biography.trim(),
                                 portraitUrl = portraitUrl.trim().ifBlank { null },
-                                occupation = occupation.trim()
+                                occupation = occupation.trim(),
+                                photoPath = newPhotoPath
                             )
                             scope.launch {
                                 val savedId = if (personId == null) {
@@ -104,6 +125,9 @@ fun PersonFormScreen(
                                 } else {
                                     repository.updatePerson(value)
                                     value.id
+                                }
+                                if (oldPhotoPath != null && oldPhotoPath != newPhotoPath) {
+                                    MediaStorage.delete(context, oldPhotoPath)
                                 }
                                 onSaved(savedId)
                             }
@@ -173,6 +197,14 @@ fun PersonFormScreen(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Биография") },
                     minLines = 4
+                )
+            }
+            item {
+                PhotoPickerField(
+                    photoPath = photoPath,
+                    fallbackUrl = portraitUrl.trim().ifBlank { null },
+                    originalPhotoPath = originalPhotoPath,
+                    onPhotoChanged = { photoPath = it }
                 )
             }
             item {

@@ -17,7 +17,8 @@ data class HistoricalEvent(
     val category: EventCategory,
     val place: String,
     val importance: Int,
-    val imageUrl: String?
+    val imageUrl: String?,
+    val photoPath: String? = null
 )
 
 @Entity(tableName = "persons")
@@ -28,7 +29,8 @@ data class Person(
     val deathYear: Int?,
     val biography: String,
     val portraitUrl: String?,
-    val occupation: String
+    val occupation: String,
+    val photoPath: String? = null
 )
 
 @Entity(
