@@ -1,6 +1,7 @@
 package ru.danilin52.historyreference.ui.events
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.danilin52.historyreference.data.HistoryRepository
+import ru.danilin52.historyreference.ui.components.AudioGuidePlayer
 import ru.danilin52.historyreference.ui.components.RotatingEventCard
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,18 +43,25 @@ fun EventListScreen(
             }
         }
     ) { padding ->
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(padding)
         ) {
-            items(events, key = { it.id }) { event ->
-                RotatingEventCard(
-                    event = event,
-                    onClick = { onEventClick(event.id) }
-                )
+            AudioGuidePlayer(
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp)
+            )
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(events, key = { it.id }) { event ->
+                    RotatingEventCard(
+                        event = event,
+                        onClick = { onEventClick(event.id) }
+                    )
+                }
             }
         }
     }

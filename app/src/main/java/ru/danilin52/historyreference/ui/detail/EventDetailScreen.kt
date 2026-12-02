@@ -41,7 +41,6 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 import ru.danilin52.historyreference.data.HistoryRepository
 import ru.danilin52.historyreference.data.media.MediaStorage
-import ru.danilin52.historyreference.ui.components.AudioGuidePlayer
 import ru.danilin52.historyreference.ui.components.WikipediaCard
 import ru.danilin52.historyreference.ui.components.categoryLabel
 import ru.danilin52.historyreference.ui.components.roleLabel
@@ -117,9 +116,6 @@ fun EventDetailScreen(
 
             Spacer(Modifier.height(16.dp))
             WikipediaCard(title = current.title)
-
-            Spacer(Modifier.height(16.dp))
-            AudioGuidePlayer()
 
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = onManagePeople) {
