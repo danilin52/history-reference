@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 import ru.danilin52.historyreference.data.HistoryRepository
+import ru.danilin52.historyreference.ui.components.WikipediaCard
 import ru.danilin52.historyreference.ui.components.categoryLabel
 import ru.danilin52.historyreference.ui.components.roleLabel
 
@@ -105,6 +106,9 @@ fun EventDetailScreen(
             Spacer(Modifier.height(12.dp))
             Text("Место: ${current.place}", style = MaterialTheme.typography.bodySmall)
             Text("Важность: ${current.importance}/10", style = MaterialTheme.typography.bodySmall)
+
+            Spacer(Modifier.height(16.dp))
+            WikipediaCard(title = current.title)
 
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = onManagePeople) {

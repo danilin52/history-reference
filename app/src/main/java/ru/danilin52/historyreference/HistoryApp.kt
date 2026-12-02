@@ -16,6 +16,7 @@ class HistoryApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        OnThisDayScheduler.ensureChannel(this)
         if (preferences.notificationsEnabled.value) {
             OnThisDayScheduler.schedule(this)
         }

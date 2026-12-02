@@ -101,4 +101,7 @@ interface HistoryDao {
 
     @Query("SELECT * FROM historical_events WHERE date LIKE '%' || :dayMonth")
     suspend fun eventsOnDate(dayMonth: String): List<HistoricalEvent>
+
+    @Query("SELECT * FROM historical_events ORDER BY RANDOM() LIMIT 1")
+    suspend fun randomEvent(): HistoricalEvent?
 }

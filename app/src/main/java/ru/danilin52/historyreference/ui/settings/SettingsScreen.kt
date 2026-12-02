@@ -11,8 +11,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -91,6 +95,21 @@ fun SettingsScreen(preferences: UserPreferences) {
                         OnThisDayScheduler.schedule(context)
                     }
                 }
+            )
+
+            OutlinedButton(
+                onClick = { OnThisDayScheduler.showNow(context) },
+                enabled = notificationsEnabled,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Filled.NotificationsActive, contentDescription = null)
+                Text(" Показать уведомление сейчас")
+            }
+
+            Text(
+                text = "Ежедневное напоминание приходит около 10:00. Кнопка выше запускает " +
+                    "тестовое уведомление через WorkManager.",
+                style = MaterialTheme.typography.bodySmall
             )
 
             Text(

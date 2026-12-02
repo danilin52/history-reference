@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Исторический справочник</string>
     <string name="on_this_day_channel">В этот день</string>
+    <string name="on_this_day_channel_description">Ежедневное напоминание об историческом событии</string>
 </resources>

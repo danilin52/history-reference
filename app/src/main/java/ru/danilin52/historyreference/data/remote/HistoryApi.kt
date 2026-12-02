@@ -3,6 +3,7 @@ package ru.danilin52.historyreference.data.remote
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
+import retrofit2.http.Headers
 import retrofit2.http.Path
 
 data class WikiImage(val source: String? = null)
@@ -14,6 +15,7 @@ data class WikiSummary(
 )
 
 interface WikiApi {
+    @Headers("User-Agent: HistoryReference/1.0 (Android; ru.danilin52.historyreference)")
     @GET("page/summary/{title}")
     suspend fun summary(@Path("title") title: String): WikiSummary
 }

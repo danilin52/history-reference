@@ -34,6 +34,8 @@ class HistoryRepository(
     suspend fun eventsOnDate(dayMonth: String): List<HistoricalEvent> =
         dao.eventsOnDate(dayMonth)
 
+    suspend fun randomEvent(): HistoricalEvent? = dao.randomEvent()
+
     suspend fun ensureSeeded() {
         if (preferences.databaseSeeded) return
 
