@@ -113,14 +113,18 @@ fun WikipediaCard(
 
                 is WikiState.Content -> {
                     current.summary.thumbnail?.source?.let { imageUrl ->
-                        AsyncImage(
-                            model = imageUrl,
-                            contentDescription = current.summary.title,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(180.dp),
-                            contentScale = ContentScale.Crop
-                        )
+                        var imageFailed by remember(imageUrl) { mutableStateOf(false) }
+                        if (!imageFailed) {
+                            AsyncImage(
+                                model = imageUrl,
+                                contentDescription = current.summary.title,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(180.dp),
+                                contentScale = ContentScale.Crop,
+                                onError = { imageFailed = true }
+                            )
+                        }
                     }
                     Text(
                         text = current.summary.title ?: title,
