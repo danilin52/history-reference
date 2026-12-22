@@ -76,11 +76,25 @@ Kotlin · Jetpack Compose (Material 3) · Room (KSP) · SharedPreferences · Ret
 Для запуска используется собственный adaptive icon: золотые песочные часы и раскрытая книга на глубоком коричневом фоне. Иконка состоит из векторных слоёв `ic_launcher_background` и `ic_launcher_foreground`, поэтому остаётся чёткой на любом экране.
 Добавлены ресурсы для всех подписей, сообщений об ошибках, категорий, ролей, уведомлений и демонстрационных данных.
 
+### ЛР №6 — выпуск приложения
+
+- Собрана подписанная release-версия **«Хронограф» 1.0.0** (`versionCode = 1`).
+- Ключ подписи хранится вне репозитория; параметры передаются через переменные окружения `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`.
+- Подписанный APK прикреплён к GitHub Release `v1.0.0`.
+
 ## 🚀 Сборка
 
 1. Откройте папку проекта в Android Studio (Giraffe+ / Ladybug).
 2. Дождитесь синхронизации Gradle (обёртка подтянется автоматически).
 3. Запустите `app` на эмуляторе или устройстве (minSdk 26).
+
+Для release-сборки задайте переменные окружения подписи и выполните:
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+Готовый пакет появится в `app/build/outputs/apk/release/app-release.apk`.
 
 ## 🎯 Описание для RuStore
 
